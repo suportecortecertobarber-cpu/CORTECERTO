@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Corte Certo: materiais práticos para barbeiros que querem desenvolver a gestão, conquistar clientes e crescer com estratégia.">
+    <title>Corte Certo | Gestão inteligente da barbearia</title>
+
+    <style>
+        :root {
+            --bg: #080808;
+            --bg-light: #101010;
+            --gold: #c9a45c;
+            --gold-light: #e5c783;
+            --white: #f5f3ee;
+            --gray: #aaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image:
+                radial-gradient(ellipse at 15% 15%, rgba(201,164,92,.10), transparent 35%),
+                radial-gradient(ellipse at 85% 55%, rgba(201,164,92,.06), transparent 38%),
+                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-size: auto, auto, 55px 55px, 55px 55px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            height: 82px;
+            padding: 0 9%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8,8,8,.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(201,164,92,.18);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            color: #bbb;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* BOTÕES */
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 27px;
+            background: linear-gradient(135deg, #e1c17d, #b68b43);
+            color: #080808;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: .5px;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(201,164,92,.25);
+        }
+
+        .button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+            transform: skewX(-20deg);
+            transition: left .6s;
+        }
+
+        .button:hover::after {
+            left: 150%;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 690px;
+            padding: 120px 9% 110px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(201,164,92,.16);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            right: -150px;
+            top: 30px;
+            background: radial-gradient(circle, rgba(201,164,92,.13), transparent 68%);
+            pointer-events: none;
+            animation: luzMovimento 7s ease-in-out infinite alternate;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 1;
+            animation: surgir 1s ease both;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 70px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            max-width: 850px;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: #aaa;
+            max-width: 570px;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 35px;
+        }
+
+        .hero-note {
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-top: 28px;
+        }
+
+        /* SEÇÕES */
+
+        section {
+            padding: 105px 9%;
+            position: relative;
+            border-bottom: 1px solid rgba(201,164,92,.12);
+        }
+
+        section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 12%;
+            width: 76%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201,164,92,.35), transparent);
+            pointer-events: none;
+        }
+
+        .section-center {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 4vw, 43px);
+            line-height: 1.25;
+            max-width: 850px;
+            margin: 0 auto 24px;
+            letter-spacing: -.8px;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .section-description {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* PROBLEMA */
+
+        .problem {
+            background: linear-gradient(180deg, rgba(15,15,15,.96), rgba(8,8,8,.96));
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 55px;
+        }
+
+        .problem-card {
+            padding: 30px 25px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid rgba(201,164,92,.15);
+            border-radius: 7px;
+            transition: .35s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(201,164,92,.55);
+            background: rgba(201,164,92,.045);
+        }
+
+        .problem-number {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .problem-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .problem-card p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* SOBRE */
+
+        .about {
+            background: rgba(10,10,10,.88);
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 2;
+            margin-top: 22px;
+        }
+
+        .about-highlight {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        /* PESQUISA COM BARBEIROS */
+
+        .research {
+            background: linear-gradient(180deg, #0b0b0b, #101010);
+            text-align: center;
+        }
+
+        .research-intro {
+            max-width: 750px;
+            margin: 0 auto;
+            color: #aaa;
+            line-height: 1.9;
+            font-size: 15px;
+        }
+
+        .conversation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 55px auto 0;
+        }
+
+        .conversation-card {
+            padding: 12px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(201,164,92,.2);
+            border-radius: 9px;
+            transition: .4s;
+        }
+
+        .conversation-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 45px rgba(0,0,0,.35);
+        }
+
+        .conversation-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .research-ending {
+            max-width: 760px;
+            margin: 55px auto 0;
+            padding: 30px 25px;
+            border-top: 1px solid rgba(201,164,92,.35);
+        }
+
+        .research-ending h3 {
+            color: var(--gold);
+            font-size: clamp(20px, 3vw, 27px);
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .research-ending p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* PRODUTOS */
+
+        .products {
+            background: #101010;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 55px auto 0;
+        }
+
+        .product-card {
+            padding: 30px;
+            background: linear-gradient(145deg, #171717, #0b0b0b);
+            border: 1px solid rgba(201,164,92,.24);
+            border-radius: 9px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform .4s, border-color .4s, box-shadow .4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-9px);
+            border-color: var(--gold);
+            box-shadow: 0 18px 50px rgba(0,0,0,.4);
+        }
+
+        .product-card img {
+            width: 100%;
+            max-width: 310px;
+            height: 290px;
+            object-fit: contain;
+            margin: 0 auto 25px;
+            display: block;
+            transition: transform .5s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.035);
+        }
+
+        .product-label {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .product-card h3 {
+            font-size: 23px;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .product-card p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+            min-height: 80px;
+            margin-bottom: 25px;
+        }
+
+        /* FAQ */
+
+        .faq {
+            background: #0b0b0b;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 45px auto 0;
+        }
+
+        details {
+            border-bottom: 1px solid rgba(201,164,92,.2);
+            padding: 22px 5px;
+        }
+
+        summary {
+            cursor: pointer;
+            list-style: none;
+            font-size: 16px;
+            font-weight: 700;
+            padding-right: 25px;
+            position: relative;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            position: absolute;
+            right: 0;
+            color: var(--gold);
+            font-size: 23px;
+            top: -5px;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        details p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+            padding-top: 16px;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            padding: 55px 9%;
+            text-align: center;
+            background: #070707;
+        }
+
+        footer .logo {
+            margin-bottom: 17px;
+        }
+
+        footer p {
+            color: #777;
+            font-size: 12px;
+        }
+
+        footer .footer-line {
+            width: 70px;
+            height: 2px;
+            background: var(--gold);
+            margin: 25px auto;
+        }
+
+        /* ANIMAÇÕES */
+
+        .revelar {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .revelar.apareceu {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes surgir {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes luzMovimento {
+            from {
+                transform: translate(0, 0);
+                opacity: .6;
+            }
+            to {
+                transform: translate(-45px, 30px);
+                opacity: 1;
+            }
+        }
+
+        /* CELULAR E TABLET */
+
+        @media (max-width: 768px) {
+            header {
+                height: 72px;
+                padding: 0 6%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            nav .button {
+                padding: 10px 12px;
+                font-size: 10px;
+            }
+
+            .hero {
+                min-height: 580px;
+                padding: 95px 7%;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            section {
+                padding: 80px 7%;
+            }
+
+            .problem-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .conversation-grid,
+            .product-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .conversation-grid {
+                gap: 20px;
+            }
+
+            .product-card img {
+                height: 260px;
+            }
+
+            .product-card p {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 420px) {
+            nav {
+                gap: 9px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            nav .button {
+                padding: 9px 10px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .revelar {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header>
+        <a href="#inicio" class="logo">CORTE<span>CERTO</span></a>
+
+        <nav>
+            <a href="#sobre">A marca</a>
+            <a href="#produtos">Soluções</a>
+            <a href="#duvidas">Dúvidas</a>
+            <a href="#produtos" class="button">CONHECER</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ABERTURA -->
+
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <div class="tag">GESTÃO INTELIGENTE DA BARBEARIA</div>
+
+                <h1>
+                    SUA BARBEARIA ESTÁ CRESCENDO OU SÓ ESTÁ DANDO MAIS <span>TRABALHO?</span>
+                </h1>
+
+                <p>
+                    Ter uma barbearia exige mais do que dominar a tesoura e a máquina.
+                    É preciso entender o negócio, conquistar clientes e tomar decisões
+                    que ajudem a construir um futuro melhor.
+                </p>
+
+                <a href="#produtos" class="button">DESCUBRA NOSSAS SOLUÇÕES</a>
+
+                <div class="hero-note">
+                    ESTRATÉGIA • GESTÃO • DESENVOLVIMENTO
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEMAS -->
+
+        <section class="problem section-center" id="problemas">
+            <div class="revelar">
+                <div class="tag">O DESAFIO DE QUEM EMPREENDE</div>
+
+                <h2 class="section-title">
+                    UMA AGENDA CHEIA NÃO GARANTE UMA <span>BARBEARIA SAUDÁVEL.</span>
+                </h2>
+
+                <p class="section-description">
+                    Muitos profissionais trabalham todos os dias, mas ainda enfrentam
+                    dificuldades para administrar o dinheiro, manter clientes e
+                    desenvolver o próprio negócio.
+                </p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card revelar">
+                    <div class="problem-number">01 / FINANÇAS</div>
+                    <h3>Faturamento não é lucro</h3>
+                    <p>
+                        O dinheiro entra, as contas chegam e nem sempre fica claro
+                        quanto realmente sobra no final.
+                    </p>
+                </div>
+
+                <div class="problem-card revelar">
+                    <div class="problem-number">02 / AGENDA</div>
+                    <h3>Horários vazios</h3>
+                    <p>
+                        Os espaços sem atendimento representam oportunidades perdidas
+                        e dificultam a previsibilidade do negócio.
+                    </p>
+                </div>
+
+                <div class="problem-card revelar">
+                    <div class="problem-number">03 / CLIENTES</div>
+                    <h3>Conquistar clientela</h3>
+                    <p>
+                        Ter um bom corte é importante, mas atrair pessoas novas
+                        e construir confiança também faz parte do trabalho.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE A MARCA -->
+
+        <section class="about" id="sobre">
+            <div class="about-content revelar">
+                <div class="tag">SOBRE O CORTE CERTO</div>
+
+                <h2 class="section-title">
+                    NÃO BASTA TER UMA BARBEARIA.
+                    É PRECISO SABER <span>ONDE VOCÊ QUER CHEGAR.</span>
+                </h2>
+
+                <p>
+                    O Corte Certo nasceu com uma proposta: ajudar barbeiros a
+                    enxergarem seus negócios além da cadeira de atendimento.
+                </p>
+
+                <p>
+                    Acreditamos que informação prática, organização e estratégia
+                    podem fazer diferença na rotina de quem empreende.
+                </p>
+
+                <p class="about-highlight">
+                    Talento não substitui estratégia.
+                </p>
+            </div>
+        </section>
+
+        <!-- OUVIMOS OS BARBEIROS -->
+
+        <section class="research" id="escuta">
+            <div class="revelar">
+                <div class="tag">PESQUISA E CONVERSAS</div>
+
+                <h2 class="section-title">
+                    ANTES DE CRIAR, FOMOS OUVIR QUEM <span>VIVE A BARBEARIA.</span>
+                </h2>
+
+                <p class="research-intro">
+                    Conversamos com profissionais para entender melhor os desafios
+                    da rotina, as dificuldades para conquistar clientes e as questões
+                    que envolvem a administração de uma barbearia.
+                </p>
+            </div>
+
+            <div class="conversation-grid" id="conversas">
+                <div class="conversation-card revelar">
+                    <img
+                        src="images/conversa-barbeiro-01.jpeg"
+                        alt="Conversa com barbeiro sobre gestão e agenda"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="conversation-card revelar">
+                    <img
+                        src="images/conversa-barbeiro-02.jpeg"
+                        alt="Conversa com barbeiro sobre marketing e clientes"
+                        loading="lazy"
+                    >
+                </div>
+            </div>
+
+            <div class="research-ending revelar">
+                <h3>
+                    FOI A PARTIR DESSAS DIFICULDADES QUE CONSTRUÍMOS NOSSAS SOLUÇÕES.
+                </h3>
+
+                <p>
+                    Do controle financeiro à conquista de clientes,
+                    o Corte Certo reúne materiais práticos para ajudar
+                    barbeiros a administrar e desenvolver seus negócios.
+                </p>
+            </div>
+        </section>
+
+        <!-- PRODUTOS -->
+
+        <section class="products section-center" id="produtos">
+            <div class="revelar">
+                <div class="tag">SOLUÇÕES CORTE CERTO</div>
+
+                <h2 class="section-title">
+                    CONHECIMENTO PARA <span>EVOLUIR SEU NEGÓCIO.</span>
+                </h2>
+
+                <p class="section-description">
+                    Materiais desenvolvidos para ajudar você a entender melhor
+                    as finanças da barbearia e desenvolver sua clientela.
+                </p>
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product-card revelar">
+                    <img
+                        src="images/quanto-sobra.png"
+                        alt="Capa do material Quanto Sobra de Cada Corte?"
+                        loading="lazy"
+                    >
+
+                    <div class="product-label">GESTÃO FINANCEIRA</div>
+
+                    <h3>QUANTO SOBRA DE CADA CORTE?</h3>
+
+                    <p>
+                        Entenda os custos da sua barbearia, descubra quanto realmente
+                        sobra de cada atendimento e organize melhor suas finanças
+                        com um guia prático e uma planilha simuladora.
+                    </p>
+
+                    <a
+                        href="https://pay.kiwify.com.br/giAsoHV"
+                        class="button"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        CONHECER MATERIAL
+                    </a>
+                </article>
+
+                <article class="product-card revelar">
+                    <img
+                        src="images/do-zero-clientela.png"
+                        alt="Capa do material Do Zero à Clientela"
+                        loading="lazy"
+                    >
+
+                    <div class="product-label">MARKETING E CLIENTES</div>
+
+                    <h3>DO ZERO À CLIENTELA</h3>
+
+                    <p>
+                        Aprenda estratégias práticas para divulgar sua barbearia,
+                        fortalecer sua presença e trabalhar na conquista
+                        de novos clientes.
+                    </p>
+
+                    <a
+                        href="https://pay.kiwify.com.br/X7Np5iC"
+                        class="button"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        CONHECER MATERIAL
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- DÚVIDAS -->
+
+        <section class="faq" id="duvidas">
+            <div class="section-center revelar">
+                <div class="tag">PERGUNTAS FREQUENTES</div>
+
+                <h2 class="section-title">
+                    AINDA TEM <span>DÚVIDAS?</span>
+                </h2>
+
+                <p class="section-description">
+                    Algumas respostas para ajudar você a conhecer melhor
+                    os materiais do Corte Certo.
+                </p>
+            </div>
+
+            <div class="faq-list revelar">
+
+                <details>
+                    <summary>Como recebo o material depois da compra?</summary>
+                    <p>
+                        Após a confirmação do pagamento, o acesso é disponibilizado
+                        pela plataforma Kiwify, conforme as instruções da compra.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Preciso ter uma barbearia própria?</summary>
+                    <p>
+                        Não necessariamente. Os materiais também podem ser úteis
+                        para barbeiros autônomos que desejam organizar e desenvolver
+                        sua atividade profissional.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Os produtos são iguais?</summary>
+                    <p>
+                        Não. Cada material trabalha uma área diferente:
+                        um é voltado à gestão financeira e o outro à conquista
+                        e desenvolvimento da clientela.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Posso adquirir os dois materiais?</summary>
+                    <p>
+                        Sim. Os produtos são independentes e podem ser adquiridos
+                        separadamente.
+                    </p>
+                </details>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        <div class="logo">CORTE<span>CERTO</span></div>
+
+        <div class="footer-line"></div>
+
+        <p>Gestão inteligente da barbearia.</p>
+
+        <p style="margin-top: 18px;">
+            © 2026 Corte Certo. Todos os direitos reservados.
+        </p>
+    </footer>
+
+    <!-- ANIMAÇÕES DE ROLAGEM -->
+
+    <script>
+        const elementos = document.querySelectorAll(".revelar");
+
+        if ("IntersectionObserver" in window) {
+            const observador = new IntersectionObserver((entradas) => {
+                entradas.forEach((entrada) => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add("apareceu");
+                        observador.unobserve(entrada.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            elementos.forEach((elemento) => {
+                observador.observe(elemento);
+            });
+        } else {
+            elementos.forEach((elemento) => {
+                elemento.classList.add("apareceu");
+            });
+        }
+    </script>
+
+</body>
+</html>
